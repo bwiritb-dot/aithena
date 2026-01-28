@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewConnect AI Solutions - Never Miss Another Lead</title>
+    <link rel="icon" type="image/png" href="generated-image (1)(1).png">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1F5A96;
+            --accent-teal: #2A9E88;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f5f5f5;
+            --border-gray: #e0e0e0;
+            --text-gray: #333333;
+            --white: #ffffff;
+            --success-green: #27ae60;
+            --error-red: #e74c3c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Poppins', 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #174282;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(31, 90, 150, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-light {
+            background-color: var(--light-gray);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1a4a7f 100%);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background-color: rgba(42, 158, 136, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subheading {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta .btn {
+            min-width: 200px;
+        }
+
+        .hero-visual {
+            margin-top: 2rem;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .process-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem-story {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+
+        .metrics-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .metric-card {
+            padding: 2rem;
+            background-color: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* Solution Section */
+        .solution-flowchart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+            align-items: center;
+        }
+
+        .flow-step {
+            text-align: center;
+        }
+
+        .flow-step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .flow-step-label {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feature-check {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background-color: var(--success-green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .feature-text h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--primary-blue);
+            font-size: 1.05rem;
+        }
+
+        .feature-text p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        /* Social Proof Section */
+        .case-studies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .case-study-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .case-study-metric {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .case-study-quote {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-gray);
+            margin: 1rem 0;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent-teal);
+        }
+
+        /* How It Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step-card h4 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-blue);
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing-table {
+            max-width: 900px;
+            margin: 3rem auto;
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+        }
+
+        .pricing-row-mobile {
+            display: none;
+        }
+
+        .pricing-column {
+            padding: 2rem;
+            border-right: 1px solid var(--border-gray);
+        }
+
+        .pricing-column:last-child {
+            border-right: none;
+        }
+
+        .pricing-column.header {
+            background-color: var(--light-gray);
+            border-bottom: 2px solid var(--border-gray);
+        }
+
+        .pricing-tier {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-feature {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+            font-size: 0.95rem;
+        }
+
+        .pricing-check {
+            flex-shrink: 0;
+            color: var(--success-green);
+            font-weight: bold;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .pricing-guarantee {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: var(--light-gray);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        .guarantee-highlight {
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background-color: var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #e8e8e8;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            background-color: var(--white);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            margin: 0;
+        }
+
+        /* Trust Signals */
+        .trust-signals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .trust-signal {
+            padding: 1.5rem;
+        }
+
+        .trust-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .trust-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .rating-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .stars {
+            font-size: 1.3rem;
+            color: #f39c12;
+        }
+
+        .rating-text {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .final-cta h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .final-cta-copy {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-email, .contact-phone {
+            font-weight: 500;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        .contact-email a, .contact-phone a {
+            color: var(--primary-blue);
+            font-weight: 500;
+        }
+        
+        .contact-email a:hover, .contact-phone a:hover {
+            color: var(--accent-teal);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-teal);
+        }
+
+        footer a:hover {
+            color: var(--white);
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(31, 90, 150, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .modal-close:hover {
+            color: var(--dark-gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .section {
+                padding: 50px 20px;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-column {
+                border-right: none;
+                border-bottom: 1px solid var(--border-gray);
+            }
+
+            .pricing-column:last-child {
+                border-bottom: none;
+            }
+
+            .solution-flowchart {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .final-cta-buttons {
+                flex-direction: column;
+            }
+
+            .final-cta-buttons .btn {
+                width: 100%;
+            }
+
+            .metrics-box {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 40px 15px;
+            }
+
+            .solution-flowchart {
+                grid-template-columns: 1fr;
+            }
+
+            .case-studies {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-signals {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Don't Lose Another Lead. Ever Again.</h1>
+            <p class="hero-subheading">AI voice assistant that answers calls 24/7, so you don't lose $50K-$125K per year.</p>
+            <div class="hero-cta">
+                <a href="https://calendly.com/aigendata/30min" target="_blank" class="btn btn-primary btn-large">Book a Demo Call</a>
+            </div>
+            <div class="hero-visual">
+                <p style="color: rgba(255,255,255,0.9); margin: 0;">Call comes in → AI answers → Qualifies lead → Sends SMS → You call back → Job booked</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM SECTION -->
+<section class="section section-light">
+    <div class="container">
+        <h2>Most Plumbing Companies Lose Calls Every Single Day</h2>            <div class="problem-story">
+            You're busy on a job. Phone rings. You can't pick up. Customer hangs up and calls a competitor. You never hear from them. No quote submitted. No follow-up. Just a missed opportunity. This happens 2-4 times per week for most service businesses. <strong>That's lost pipeline—and it's preventable.</strong>
+        </div>
+
+        <div class="metrics-box">
+            <div class="metric-card">
+                <div class="metric-number">15-20%</div>
+                <div class="metric-label">of calls missed by average contractors</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">$150-400</div>
+                <div class="metric-label">typical call value</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">$12K-30K</div>
+                <div class="metric-label">potential annual revenue loss</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION SECTION -->
+<section class="section">
+    <div class="container">
+        <h2>Our AI Voice Assistant Does What You Can't</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.1rem;">Answer every call. Qualify every lead. Never miss another opportunity.</p>
+
+        <!-- Process Flowchart -->
+        <div class="solution-flowchart">
+            <div class="flow-step">
+                <div class="flow-step-icon">1</div>
+                <div class="flow-step-label">Call Comes In</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-step-icon">2</div>
+                <div class="flow-step-label">AI Answers</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-step-icon">3</div>
+                <div class="flow-step-label">Qualifies Lead</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-step-icon">4</div>
+                <div class="flow-step-label">Sends SMS</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-step-icon">5</div>
+                <div class="flow-step-label">You Call Back</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-step-icon">6</div>
+                <div class="flow-step-label">Job Booked</div>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <h3 style="text-align: center; margin-top: 3rem;">What You Get</h3>
+        <div class="feature-list">
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Answers Calls 24/7</h4>
+                    <p>No more missed calls. Your AI never sleeps, even on weekends and holidays.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Qualifies Leads Instantly</h4>
+                    <p>AI asks the right questions to understand if it's an emergency or non-urgent job.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Sends SMS Alerts Immediately</h4>
+                    <p>You get notified instantly with customer details and emergency status.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Schedules Jobs Automatically</h4>
+                    <p>AI books appointments directly into your calendar when customers agree.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Handles Emergencies</h4>
+                    <p>AI escalates urgent calls to you immediately so critical jobs don't get missed.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Smart Follow-Up Reminders</h4>
+                    <p>Automatic reminders to follow up with leads who didn't book immediately.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-check">✓</div>
+                <div class="feature-text">
+                    <h4>Google Calendar Integration</h4>
+                    <p>Everything syncs to your calendar. One source of truth for your schedule.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOCIAL PROOF SECTION -->
+<section class="section section-light">
+    <div class="container">
+        <h2>See What Plumbing Companies Are Capturing</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.1rem;">Real results from plumbers using NewConnect across Ontario.</p>
+
+        <div class="case-studies">
+            <div class="case-study-card">
+                <div class="case-study-metric">2-3 extra calls/week</div>
+                <div class="case-study-title">Captured Leads</div>
+                <p>HandyFlow Services now answers calls 24/7 instead of losing calls when on other jobs. AI qualifies leads and sends SMS—they follow up when ready.</p>
+                <div class="case-study-quote">"We're actually talking to customers we would've missed before."</div>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-top: 1rem;"><strong>Mike R.</strong> | HandyFlow Services, Toronto</p>
+            </div>
+
+            <div class="case-study-card">
+                <div class="case-study-metric">Better lead quality</div>
+                <div class="case-study-title">Smarter Follow-Up</div>
+                <p>BlueSky HVAC gets SMS alerts with customer details and urgency level. They spend less time on cold calls and more time on warm leads.</p>
+                <div class="case-study-quote">"We actually know what customers want before we call them back."</div>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-top: 1rem;"><strong>Lisa P.</strong> | BlueSky HVAC, Ottawa</p>
+            </div>
+
+            <div class="case-study-card">
+                <div class="case-study-metric">Less admin work</div>
+                <div class="case-study-title">Operational Efficiency</div>
+                <p>Apex Plumbing spent $400/month on answering service. NewConnect does the same work for $99/month and integrates directly with their calendar.</p>
+                <div class="case-study-quote">"It's basically a receptionist that doesn't take a paycheck."</div>
+                <p style="font-size: 0.9rem; color: var(--text-gray); margin-top: 1rem;"><strong>Chris T.</strong> | Apex Plumbing, Hamilton</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+    <div class="container">
+        <h2>This Is Actually Simple</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.1rem;">Setup takes 10 minutes. Results take 2 weeks.</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4>Integrate Your Phone</h4>
+                <p>We connect to your existing phone number. Takes 10 minutes.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4>Customers Call Like Normal</h4>
+                <p>Your customers don't notice anything different. It just works.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-card">
+                <div class="step-number">3</div>
+                <h4>AI Answers When You're Busy</h4>
+                <p>AI handles intake and qualification while you finish your current job.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h4>You Get SMS Notification</h4>
+                <p>Instant alert with customer details and whether it's an emergency.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">5</div>
+                <h4>Lead Is Scheduled or Followed Up</h4>
+                <p>Job is in your calendar or reminder is set. You're in total control.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section class="section section-light">
+    <div class="container">
+        <h2>Simple, Honest Pricing</h2>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.1rem;">No tricks. No surprises. Cancel anytime.</p>
+
+        <div class="pricing-table">
+            <div class="pricing-row">
+                <div class="pricing-column header"></div>
+                <div class="pricing-column header">
+                    <div class="pricing-tier">Starter</div>
+                </div>
+                <div class="pricing-column header">
+                    <div class="pricing-tier">Professional</div>
+                </div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>Price</strong></div>
+                <div class="pricing-column">
+                    <div class="pricing-price">$99<span style="font-size: 1rem;">/mo</span></div>
+                </div>
+                <div class="pricing-column">
+                    <div class="pricing-price">$299<span style="font-size: 1rem;">/mo</span></div>
+                </div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>Calls</strong></div>
+                <div class="pricing-column">500 calls/month</div>
+                <div class="pricing-column">Unlimited calls</div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>24/7 Service</strong></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Included</span></div></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Included</span></div></div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>SMS Alerts</strong></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Included</span></div></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Included</span></div></div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>Smart Follow-Up</strong></div>
+                <div class="pricing-column"><div class="pricing-feature"><span style="color: #ccc;">✗</span> <span style="color: #999;">Not included</span></div></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Included</span></div></div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>Calendar Sync</strong></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Google, Outlook</span></div></div>
+                <div class="pricing-column"><div class="pricing-feature"><span class="pricing-check">✓</span> <span>Google, Outlook</span></div></div>
+            </div>
+            <div class="pricing-row">
+                <div class="pricing-column" style="background-color: var(--light-gray);"><strong>CTA</strong></div>
+                <div class="pricing-column"><a href="https://calendly.com/aigendata/30min" target="_blank" class="btn btn-primary pricing-cta">Book Demo</a></div>
+                <div class="pricing-column"><a href="https://calendly.com/aigendata/30min" target="_blank" class="btn btn-primary pricing-cta">Book Demo</a></div>
+            </div>
+        </div>
+
+        <div class="pricing-guarantee">
+            <p style="margin: 0; line-height: 1.8;">
+                <span class="guarantee-highlight">✓ FREE 2-week trial (no credit card needed)</span><br>
+                <span class="guarantee-highlight">✓ 30-day money-back guarantee</span><br>
+                <span class="guarantee-highlight">✓ Cancel anytime, no questions asked</span>
+            </p>
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.05rem; font-weight: 600; color: var(--primary-blue);">Typical outcome: Recover 10-15 missed calls per month. Cost savings ($300/mo on answering service) + more follow-ups = stronger pipeline.</p>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="section">
+    <div class="container">
+        <h2>Common Questions</h2>
+
+        <div class="faq-container">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is this a scam? How do I know this actually works?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We offer a <strong>2-week free trial with no credit card required</strong>, a <strong>30-day money-back guarantee</strong>, and <strong>1 hour response time support</strong>. You have zero financial risk. We're used by 45+ plumbing companies across Ontario and have a 4.8/5 star rating from verified customers. Try us for free and see the results yourself.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How long does setup take?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>10 minutes.</strong> We integrate with your existing phone number. No new phone, no new training, no complicated setup. You forward your calls through our system and you're done. Most customers are live the same day.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Will my customers notice they're talking to an AI?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Not likely. Our AI is trained on thousands of plumbing conversations and sounds completely natural. It says "Hi, thanks for calling [Your Company]" like a real receptionist. If a customer asks for a person or sounds confused, the AI instantly transfers them to you. It's professional and seamless.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I control what the AI says?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>100% control.</strong> You customize the greeting, the questions it asks, the availability it offers, and when it escalates to you. If you want it to say something different tomorrow, you change it in 30 seconds from your dashboard. Zero technical skills needed.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What about my customer data? Is it secure?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You own your data. We're <strong>SOC2 certified</strong> and <strong>GDPR compliant</strong>. All customer information is encrypted and stored securely. You can export or delete all data anytime. We never sell customer data or use it for any purpose other than serving you.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can you integrate with my calendar software?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p><strong>Yes.</strong> We integrate with Google Calendar, Outlook, and other major platforms. When the AI books an appointment, it goes directly to your calendar. You can also connect your CRM, invoicing software, and other business tools through webhooks or API.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST SIGNALS FOOTER -->
+<section class="section section-light">
+    <div class="container">
+        <h2>Built By Plumbing People. For Plumbing People.</h2>
+
+        <div class="trust-signals">
+            <div class="trust-signal">
+                <div class="trust-value">45+</div>
+                <div class="trust-label">Plumbing Companies Served</div>
+            </div>
+            <div class="trust-signal">
+                <div class="trust-value">99.9%</div>
+                <div class="trust-label">Uptime Reliability</div>
+            </div>
+            <div class="trust-signal">
+                <div class="trust-value">SOC2</div>
+                <div class="trust-label">Certified & GDPR Compliant</div>
+            </div>
+            <div class="trust-signal">
+                <div class="trust-value">&lt;1 Hour</div>
+                <div class="trust-label">Support Response Time</div>
+            </div>
+        </div>
+
+        <div class="rating-container">
+            <div class="stars">★★★★★</div>
+            <div class="rating-text"><strong>4.8 out of 5</strong> from 20+ verified reviews</div>
+        </div>
+
+        <p style="text-align: center; color: var(--text-gray); margin-top: 1rem;">Used by plumbing contractors across Toronto, Ottawa, Mississauga, Hamilton, London, and the Greater Toronto Area.</p>
+    </div>
+</section>
+
+<!-- FINAL CTA SECTION -->
+<section class="section" style="background-color: var(--light-gray);">
+    <div class="container final-cta">
+        <h2>Stop Losing Leads. Start Capturing Them.</h2>
+        
+        <div class="final-cta-buttons">
+            <a href="https://calendly.com/aigendata/30min" target="_blank" class="btn btn-primary btn-large">Book a Demo Call</a>
+        </div>
+
+        <p class="final-cta-copy">No credit card needed. No contracts. Cancel anytime. Most plumbers see results in 2 weeks.</p>
+
+        <div class="contact-info">
+            <p><strong>Have questions before you start?</strong></p>
+            <p class="contact-email">Email: <a href="mailto:aigendata@gmail.com">aigendata@gmail.com</a></p>
+            <p class="contact-phone">Phone: <a href="tel:+12898901202">+1 (289) 890-1202</a></p>
+            <p style="font-size: 0.85rem; color: var(--text-gray); margin-top: 1rem;">Available Monday-Friday, 8 AM - 6 PM EST</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2024 NewConnect AI Solutions. All rights reserved.</p>
+    <div class="footer-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#security">Security</a>
+        <a href="#contact">Contact</a>
+    </div>
+</footer>
+
+<!-- MODALS -->
+<!-- Trial Signup Modal -->
+<div id="trialModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('trialModal')">&times;</span>
+        <h3 style="margin-top: 0;">Start Your Free 2-Week Trial</h3>
+        <p>No credit card required. No commitment.</p>
+        
+        <form onsubmit="handleFormSubmit(event, 'trial')">
+            <div class="form-group">
+                <label for="trial-name">Your Name</label>
+                <input type="text" id="trial-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="trial-company">Company Name</label>
+                <input type="text" id="trial-company" name="company" required>
+            </div>
+            <div class="form-group">
+                <label for="trial-email">Email Address</label>
+                <input type="email" id="trial-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="trial-phone">Phone Number</label>
+                <input type="tel" id="trial-phone" name="phone" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Get Free Trial Access</button>
+        </form>
+        <p style="font-size: 0.85rem; color: var(--text-gray); margin-top: 1rem; text-align: center;">We'll send you a setup link and start your trial immediately.</p>
+    </div>
+</div>
+
+<!-- Demo Modal -->
+<div id="demoModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('demoModal')">&times;</span>
+        <h3 style="margin-top: 0;">Book Your 15-Minute Demo</h3>
+        <p>Let us show you how the system works and answer your questions live.</p>
+        
+        <form onsubmit="handleFormSubmit(event, 'demo')">
+            <div class="form-group">
+                <label for="demo-name">Your Name</label>
+                <input type="text" id="demo-name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="demo-company">Company Name</label>
+                <input type="text" id="demo-company" name="company" required>
+            </div>
+            <div class="form-group">
+                <label for="demo-email">Email Address</label>
+                <input type="email" id="demo-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="demo-phone">Phone Number</label>
+                <input type="tel" id="demo-phone" name="phone" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Schedule Demo Call</button>
+        </form>
+        <p style="font-size: 0.85rem; color: var(--text-gray); margin-top: 1rem; text-align: center;">We'll send you a calendar invite for your preferred time.</p>
+    </div>
+</div>
+
+<script>
+    // FAQ Toggle Function
+    function toggleFAQ(element) {
+        const faqItem = element.parentElement;
+        const allFAQs = document.querySelectorAll('.faq-item');
+        
+        allFAQs.forEach(item => {
+            if (item !== faqItem) {
+                item.classList.remove('active');
+            }
+        });
+        
+        faqItem.classList.toggle('active');
+    }
+
+    // Scroll animation for elements
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.case-study-card, .metric-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
