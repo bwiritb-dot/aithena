@@ -79,6 +79,11 @@ BASE = dict(
     cost=0.0008,          # round-trip издержки (комиссия+спред+slippage) в долях notional, списываются при входе
     # funded
     payout_cycle=14, payout_consistency=None, horizon=180,
+    payout_mode="cycle",      # cycle: каждые payout_cycle дней | qualifying: после N дней с прибылью ≥ порога
+    payout_qual_days=4, payout_qual_thr=0.003,
+    payout_frac=1.0,          # какую долю доступной прибыли можно вывести за раз
+    payout_cap=None,          # кэп на одну выплату (доля E0)
+    payout_safety=None,       # сколько выше E0 должно остаться; None = 0 для static, ml для trailing
 )
 
 
@@ -123,6 +128,7 @@ def simulate(cfg: dict, data: dict, paths: dict, mode: str = "challenge", target
     first_pay_day = np.full(N, -1, np.int32)
     cyc_best = np.zeros(N)
     cyc_start = np.full(N, E0)
+    qual = np.zeros(N, np.int32)
 
     def open_pnl():
         return np.where(pos, dirn * notional * (R - 1) + notional * sig_e * cfg["edge"] * held / 24, 0.0)
@@ -243,7 +249,7 @@ def simulate(cfg: dict, data: dict, paths: dict, mode: str = "challenge", target
         R = np.where(cont, Rc[:, 23], R)
         held = np.where(cont, held + 24, held)
         eod_eq_open = eq_c[:, 23]
-        payout_day = (mode == "funded") and ((k + 1) % cfg["payout_cycle"] == 0)
+        payout_day = (mode == "funded") and cfg["payout_mode"] == "cycle" and ((k + 1) % cfg["payout_cycle"] == 0)
         close_eod = cont & (cfg["overnight_ban"] | (hold_all[:, k] > cfg["p_hold"]) | payout_day
                             | (cfg["weekend_ban"] & (nxt_wd >= 5)))
         cash = np.where(close_eod, eod_eq_open, cash)
@@ -286,9 +292,19 @@ def simulate(cfg: dict, data: dict, paths: dict, mode: str = "challenge", target
                 status = np.where(tl, 2, status); end_day = np.where(tl, k + 1, end_day)
         else:
             cyc_best = np.where(live, np.maximum(cyc_best, day_pnl), cyc_best)
-            if payout_day:
-                safety = E0 + (ml if cfg["ml_type"] != "static" else 0.0)
-                W = np.where(live & ~pos, np.maximum(0.0, cash - safety), 0.0)
+            qual += live & (day_pnl >= cfg["payout_qual_thr"])
+            if cfg["payout_mode"] == "cycle":
+                elig = np.full(N, payout_day)
+            else:
+                elig = qual >= cfg["payout_qual_days"]
+            if elig.any():
+                if cfg["payout_safety"] is None:
+                    safety = E0 + (ml if cfg["ml_type"] != "static" else 0.0)
+                else:
+                    safety = E0 + cfg["payout_safety"]
+                W = np.where(elig & live & ~pos, np.maximum(0.0, cash - safety), 0.0) * cfg["payout_frac"]
+                if cfg["payout_cap"] is not None:
+                    W = np.minimum(W, cfg["payout_cap"])
                 if cfg["payout_consistency"]:
                     cyc_profit = cash - cyc_start
                     W = np.where(cyc_best <= cfg["payout_consistency"] * np.maximum(cyc_profit, 1e-12), W, 0.0)
@@ -297,8 +313,10 @@ def simulate(cfg: dict, data: dict, paths: dict, mode: str = "challenge", target
                 withdrawn += W
                 n_pay += paid
                 cash = cash - W
-                cyc_best[:] = 0.0
-                cyc_start = cash.copy()
+                reset = paid if cfg["payout_mode"] == "qualifying" else elig
+                cyc_best = np.where(reset, 0.0, cyc_best)
+                cyc_start = np.where(reset, cash, cyc_start)
+                qual = np.where(reset, 0, qual)
 
     if mode == "challenge":
         unresolved = status == 0
